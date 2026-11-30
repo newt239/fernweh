@@ -46,7 +46,7 @@ jobs:
           cache-dir: ${{ github.workspace }}/.trivy
 
       - name: Upload SARIF to Code Scanning
-        uses: github/codeql-action/upload-sarif@v4.39.1
+        uses: github/codeql-action/upload-sarif@v4.39.4
         with:
           sarif_file: trivy-results.sarif
           category: trivy
@@ -72,7 +72,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
       - name: Dependency Review
-        uses: actions/dependency-review-action@v5.0.0
+        uses: actions/dependency-review-action@v5.0.1
         with:
           fail-on-severity: high
           comment-summary-in-pr: on-failure
@@ -86,7 +86,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
       - name: Generate SBOM (CycloneDX JSON)
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           format: cyclonedx-json
           output-file: sbom.cyclonedx.json
